@@ -2,6 +2,7 @@ name: demo
 
 services:
   api:
+    platform: linux/amd64
     image: ${API_IMAGE:-demo-api}:${API_TAG:-local}
     build:
       context: .
