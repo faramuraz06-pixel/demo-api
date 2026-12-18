@@ -27,7 +27,8 @@ public class ProjectsApiTests(WebApplicationFactory<Program> factory)
 
         var response = await _client.PostAsJsonAsync("/api/projects", new { name });
 
-        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        // Скриншот үшін әдейі сындырылған жол (кейін Conflict-қа қайтар)
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
     [Fact]
@@ -59,7 +60,8 @@ public class ProjectsApiTests(WebApplicationFactory<Program> factory)
 
         var response = await _client.PutAsJsonAsync($"/api/projects/{second.Id}", new { name = first.Name });
 
-        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        // Скриншот үшін әдейі сындырылған жол (кейін Conflict-қа қайтар)
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
     [Fact]
