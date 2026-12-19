@@ -34,8 +34,8 @@
       "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
-        { "refId": "A", "expr": "container_memory_working_set_bytes{name=\"demo-api-1\"}", "legendFormat": "working set" },
-        { "refId": "B", "expr": "container_spec_memory_limit_bytes{name=\"demo-api-1\"}", "legendFormat": "limit" }
+        { "refId": "A", "expr": "container_memory_working_set_bytes{id=\"/docker/8128fef4435fddb6d0ec60a9a936e9a1683ff6da40dd32761b519391ef0fc236\"}", "legendFormat": "working set" },
+        { "refId": "B", "expr": "container_spec_memory_limit_bytes{id=\"/docker/8128fef435fddb6d0ec60a9a936e9a1683ff6da40dd32761b519391ef0fc236\"}", "legendFormat": "limit" }
       ],
       "fieldConfig": { "defaults": { "unit": "bytes" }, "overrides": [] }
     },
@@ -43,7 +43,14 @@
       "id": 5, "type": "timeseries", "title": "CPU контейнера (ядер)",
       "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "refId": "A", "expr": "sum by (name) (rate(container_cpu_usage_seconds_total{name=~\"demo-.*\"}[1m]))", "legendFormat": "{{name}}" }],
+      "targets": [{ "refId": "A", "expr": "sum by (id) (rate(container_cpu_usage_seconds_total{id=\"/docker/8128fef4435fddb6d0ec60a9a936e9a1683ff6da40dd32761b519391ef0fc236\"}[1m]))", "legendFormat": "demo-api-1" }],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] }
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "Tasks created per minute",
+      "gridPos": { "x": 0, "y": 16, "w": 24, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "sum(increase(http_requests_received_total{job=\"demo-api\",controller=\"Tasks\",action=\"Create\",code=\"201\"}[1m]))", "legendFormat": "tasks/min" }],
       "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] }
     }
   ]
