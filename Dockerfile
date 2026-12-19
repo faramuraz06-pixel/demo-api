@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---------- Этап 1: сборка ----------
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY src/DemoApi/DemoApi.csproj src/DemoApi/
 RUN dotnet restore src/DemoApi/DemoApi.csproj
